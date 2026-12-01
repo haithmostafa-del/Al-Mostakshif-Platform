@@ -376,3 +376,264 @@ body.dark-theme .tabs-switch { background:#263449; }
 body.dark-theme .tab-btn.active { background:#172235; color:#bfdbfe; }
 body.dark-theme .review-box { background:#321d2a; color:#f8fafc; }
 body.dark-theme .review-box.correct { background:#123326; }
+
+
+/* =========================================
+   AL MOSTAKSHIF PLATFORM - RESPONSIVE DESIGN
+   ========================================= */
+
+/* منع خروج العناصر خارج الشاشة */
+html {
+  width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+input, select, textarea, button {
+  max-width: 100%;
+  font: inherit;
+}
+
+.container {
+  width: min(100% - 32px, 1200px);
+}
+
+/* تحسين الجداول */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+  min-width: 600px;
+}
+
+/* تحسين الشبكات */
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+/* الشاشات المتوسطة - التابلت */
+@media (max-width: 992px) {
+  .navbar {
+    padding: 12px 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand img {
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand-text h1 {
+    font-size: 1.15rem;
+  }
+
+  .nav-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .container {
+    margin: 22px auto;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .stat-box h2 {
+    font-size: 1.8rem;
+  }
+}
+
+/* الموبايل */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 15px;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+
+  .nav-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 0.85rem;
+    padding: 9px 12px;
+  }
+
+  .container {
+    width: calc(100% - 24px);
+    padding: 0;
+    margin: 18px auto;
+  }
+
+  .login-wrapper {
+    width: 100%;
+    margin: 25px auto;
+    padding: 25px 18px;
+  }
+
+  .login-avatar {
+    width: 95px;
+    height: 95px;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    padding: 18px;
+    border-radius: 13px;
+  }
+
+  .timer-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  .option-item {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+
+  .form-control {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .stat-box {
+    padding: 16px;
+  }
+
+  .stat-box h2 {
+    font-size: 1.6rem;
+  }
+
+  th, td {
+    padding: 10px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .map-svg-container {
+    width: 100%;
+    padding: 8px;
+  }
+
+  .btn {
+    min-height: 42px;
+  }
+}
+
+/* الموبايلات الصغيرة */
+@media (max-width: 480px) {
+  .brand {
+    gap: 9px;
+  }
+
+  .brand img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-text h1 {
+    font-size: 1rem;
+  }
+
+  .brand-text span {
+    font-size: 0.72rem;
+  }
+
+  .navbar {
+    padding: 10px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .nav-actions .btn {
+    padding: 8px 9px;
+    font-size: 0.78rem;
+  }
+
+  .container {
+    width: calc(100% - 18px);
+  }
+
+  .login-wrapper {
+    padding: 20px 14px;
+    border-radius: 15px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+  }
+
+  .timer-bar {
+    font-size: 0.9rem;
+  }
+
+  .option-item {
+    font-size: 0.88rem;
+  }
+
+  .btn {
+    font-size: 0.85rem;
+  }
+}
+
+/* تحسين الشاشات اللمسية */
+@media (hover: none) {
+  .btn:hover,
+  .mode-card:hover {
+    transform: none;
+  }
+
+  .btn,
+  .option-item,
+  .tab-btn {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* احترام إعدادات تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
