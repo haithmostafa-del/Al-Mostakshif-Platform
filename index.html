@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة المستكشف التعليمية | دراسات الصف الثالث الإعدادي</title>
+  <link rel="icon" type="image/png" href="assets/platform_icon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="navbar">
+    <div class="brand">
+      <img src="image/icon-192.png" alt="أيقونة المنصة" />
+      <div class="brand-text">
+        <h1>منصة المستكشف التعليمية</h1>
+        <span>الدراسات الاجتماعية - الصف الثالث الإعدادي (تاريخ وجغرافيا)</span>
+      </div>
+    </div>
+    <div class="nav-actions"><button id="theme-toggle" class="btn btn-outline" type="button" onclick="toggleTheme()">🌙 الوضع الليلي</button>
+      <div id="nav-user-info"></div>
+      <button id="nav-logout-btn" class="btn btn-danger hidden" onclick="logout()">تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="display:flex;justify-content:flex-end;margin:10px 0"><button id="install-app-btn" class="btn btn-primary hidden" type="button" onclick="installPlatformApp()">⬇️ تثبيت المنصة / إنشاء اختصار</button></div>
+
+    <!-- 1. شاشة تسجيل الدخول -->
+    <section id="login-view" class="login-wrapper">
+      <img src="image/Geography Lesson with World Map.png" alt="المعلم" class="login-avatar" />
+      <h2 style="color: var(--primary); font-weight: 900; margin-bottom: 6px;">أهلاً بك في منصة الدراسات</h2>
+      <p style="color: var(--muted); margin-bottom: 20px;">منصة الامتحانات والتقييمات والمتابعة المستمرة للشهادة الإعدادية</p>
+
+      <div class="tabs-switch">
+        <button id="tab-student" class="tab-btn active" onclick="switchLoginTab('student')">🎓 دخول الطلاب</button>
+        <button id="tab-teacher" class="tab-btn" onclick="switchLoginTab('teacher')">👨‍🏫 لوحة تحكم المستر</button>
+      </div>
+
+      <!-- نموذج دخول الطالب -->
+      <form id="student-login-form" onsubmit="handleStudentLogin(event)">
+        <div class="form-group">
+          <label>اسم الطالب بالكامل</label>
+          <input type="text" id="student-name" class="form-control" placeholder="اسمك من فضلك" required />
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف (للمتابعة وتقارير الدرجات)</label>
+          <input type="tel" id="student-phone" class="form-control" placeholder="0xxxxxxxxx" required />
+        </div>
+        <div class="form-group">
+          <label>الصف الدراسي</label>
+          <select id="student-grade" class="form-control"><option>الصف الأول الإعدادي</option><option>الصف الثاني الإعدادي</option><option selected>الصف الثالث الإعدادي</option></select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 1.1rem;">
+          دخول المنصة والبدء 🚀
+        </button>
+      </form>
+
+      <!-- نموذج دخول المعلم -->
+      <form id="teacher-login-form" class="hidden" onsubmit="handleTeacherLogin(event)">
+        <div class="form-group">
+          <label>كود الدخول السري للمعلم (Dashboard)</label>
+          <input type="password" id="teacher-pin" class="form-control" placeholder="برجاء كتابه الرقم السرى" required />
+        </div>
+        <button type="submit" class="btn btn-accent" style="width: 100%; justify-content: center; font-size: 1.1rem;">
+          فتح لوحة تحكم المعلم 🔐
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. بوابة الطالب الرئيسية -->
+    <section id="student-portal" class="hidden">
+      <div class="card" style="background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); color: white; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h2 id="welcome-student-title" style="font-size: 1.6rem; font-weight: 800;">مرحباً بك</h2>
+          <p id="welcome-student-sub" style="opacity: 0.9; margin-top: 4px;"></p>
+        </div>
+        <img src="image/Geography Lesson with World Map.png" alt="صورة المعلم" style="width: 78px; height: 78px; border-radius: 50%; border: 3px solid #f59e0b; object-fit: cover;" />
+      </div>
+
+      <h3 style="margin: 28px 0 12px; color: var(--primary); font-weight: 800;">📝 اختر نظام الامتحان والتدريب</h3>
+      <div class="grid-3">
+        <!-- فقرة تحت الضغط -->
+        <div class="card mode-card pressure-card" onclick="startExam('all', 'all', true)">
+          <span class="badge badge-gold">🔥 تحدي السرعة والتركيز</span>
+          <h3 style="margin: 12px 0 8px; font-size: 1.35rem;">فقرة: تحت الضغط ⏱️</h3>
+          <p style="font-size: 0.95rem; opacity: 0.92;">اختبار سريع بوقت محدد (20 ثانية لكل سؤال) لقياس سرعة بديهتك تحت ضغط لجنة الامتحان!</p>
+        </div>
+
+        <!-- اختبار شامل -->
+        <div class="card mode-card" onclick="startExam('all', 'all', false)">
+          <span class="badge badge-blue">شامل المنهج</span>
+          <h3 style="margin: 12px 0 8px; color: var(--primary);">امتحان شامل (تاريخ + جغرافيا)</h3>
+          <p style="color: var(--muted); font-size: 0.95rem;">أسئلة متنوعة (اختر، أكمل، خريطة، مقالي) مطابقة لمواصفات الورقة الامتحانية.</p>
+        </div>
+
+        <!-- اختبار الجغرافيا -->
+        <div class="card mode-card" onclick="startExam('geography', 'all', false)">
+          <span class="badge badge-green">🌍 الجغرافيا</span>
+          <h3 style="margin: 12px 0 8px; color: var(--primary);">اختبار الجغرافيا والخرائط</h3>
+          <p style="color: var(--muted); font-size: 0.95rem;">قارات العالم، التضاريس، الأقاليم المناخية، السلالات، والنشاط الاقتصادي.</p>
+        </div>
+
+        <!-- اختبار التاريخ -->
+        <div class="card mode-card" onclick="startExam('history', 'all', false)">
+          <span class="badge badge-gold">📜 التاريخ</span>
+          <h3 style="margin: 12px 0 8px; color: var(--primary);">اختبار التاريخ الحديث</h3>
+          <p style="color: var(--muted); font-size: 0.95rem;">مصر بين المماليك والعثمانيين، الحملة الفرنسية، محمد علي، والثورات المصرية.</p>
+        </div>
+
+        <!-- أسئلة الخرائط -->
+        <div class="card mode-card" onclick="startExam('all', 'map', false)">
+          <span class="badge badge-blue">🗺️ الخرائط الصماء</span>
+          <h3 style="margin: 12px 0 8px; color: var(--primary);">تدريب الخرائط التفاعلي</h3>
+          <p style="color: var(--muted); font-size: 0.95rem;">حدد مدلول الأرقام على خرائط العالم والدول المقررة في المنهج.</p>
+        </div>
+
+        <!-- الأسئلة المقالية -->
+        <div class="card mode-card" onclick="startExam('all', 'essay', false)">
+          <span class="badge badge-red">✍️ بم تفسر / ما النتائج</span>
+          <h3 style="margin: 12px 0 8px; color: var(--primary);">بنك الأسئلة المقالية</h3>
+          <p style="color: var(--muted); font-size: 0.95rem;">تدرب على صياغة الإجابات النموذجية لأسئلة بم تفسر وما النتائج المترتبة.</p>
+        </div>
+      </div>
+
+      <!-- الدورات والمراجعات -->
+      <h3 style="margin: 32px 0 12px; color: var(--primary); font-weight: 800;">📚 الدورات والمراجعات المتاحة</h3>
+      <div id="student-courses-list" class="grid-3"></div>
+
+      <!-- سجل درجات الطالب -->
+      <h3 style="margin: 32px 0 12px; color: var(--primary); font-weight: 800;">📊 سجل تقييماتك ودرجاتك السابقة</h3>
+      <div id="student-history-list" class="card"></div>
+    </section>
+
+    <!-- 3. شاشة أداء الامتحان -->
+    <section id="exam-view" class="hidden">
+      <div id="pressure-timer-box" class="timer-bar hidden">
+        <span>🔥 وضع تحت الضغط مفعّل! أسرع في الحل</span>
+        <span>الوقت المتبقي: <span id="timer-countdown">00:00</span></span>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px;">
+          <h3 id="exam-title-header" style="color: var(--primary);">الاختبار</h3>
+          <div>
+            <span id="question-branch-badge" class="badge badge-gold"></span>
+            <span id="question-counter" class="badge badge-blue" style="margin-right: 8px;"></span>
+          </div>
+        </div>
+
+        <h3 id="question-text" style="font-size: 1.25rem; line-height: 1.7; margin-bottom: 20px;"></h3>
+
+        <!-- خريطة توضيحية لأسئلة الخرائط -->
+        <div id="question-map-box" class="map-svg-container hidden">
+          <svg viewBox="0 0 500 250" width="100%" height="auto">
+            <rect width="500" height="250" fill="#bae6fd" rx="10" />
+            <!-- قارة أفريقيا مبسطة -->
+            <path d="M220,90 L275,90 L295,135 L265,205 L240,205 L225,150 L195,135 L195,105 Z" fill="#fde68a" stroke="#b45309" stroke-width="2" />
+            <!-- قارة آسيا مبسطة -->
+            <path d="M280,35 L430,35 L445,115 L350,125 L295,90 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+            <!-- قارة أوروبا مبسطة -->
+            <path d="M210,35 L280,35 L280,82 L210,82 Z" fill="#fed7aa" stroke="#c2410c" stroke-width="2" />
+            <!-- رقم 1 على أفريقيا -->
+            <circle cx="245" cy="140" r="14" fill="#dc2626" />
+            <text x="245" y="145" text-anchor="middle" fill="white" font-weight="bold" font-size="14">1</text>
+            <!-- رقم 2 على المحيط الأطلنطي -->
+            <circle cx="155" cy="145" r="14" fill="#1e3a8a" />
+            <text x="155" y="150" text-anchor="middle" fill="white" font-weight="bold" font-size="14">2</text>
+          </svg>
+        </div>
+
+        <div id="answer-input-area"></div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 24px;">
+          <button id="prev-q-btn" class="btn btn-outline" style="color: var(--text); border-color: #cbd5e1;" onclick="prevQuestion()">السؤال السابق</button>
+          <div>
+            <button id="next-q-btn" class="btn btn-primary" onclick="nextQuestion()">السؤال التالي ⬅️</button>
+            <button id="finish-exam-btn" class="btn btn-success hidden" onclick="finishExam()">تسليم الامتحان وعرض النتيجة ✅</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. شاشة النتيجة والتصحيح -->
+    <section id="result-view" class="hidden">
+      <div class="card" style="text-align: center; margin-bottom: 24px; border-top: 6px solid var(--success);">
+        <h2 style="color: var(--primary);">نتيجة الاختبار والتقييم الفوري</h2>
+        <div id="final-score-text" style="font-size: 2.6rem; font-weight: 900; color: var(--success); margin: 12px 0;"></div>
+        <span id="final-grade-badge" class="badge badge-gold" style="font-size: 1rem; padding: 8px 18px;"></span>
+        <div style="margin-top: 20px;">
+          <button class="btn btn-primary" onclick="showView('student-portal'); renderStudentPortal();">العودة إلى الرئيسية 🏠</button>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 14px; color: var(--primary);">📋 مراجعة الإجابات وتصحيح الأخطاء:</h3>
+      <div id="exam-review-container"></div>
+    </section>
+
+    <!-- 5. لوحة تحكم المعلم (Teacher Dashboard) -->
+    <section id="teacher-dashboard" class="hidden">
+      <div class="card" style="display: flex; align-items: center; gap: 18px; margin-bottom: 24px; background: #0f172a; color: white;">
+        <img src="image/Geography Lesson with World Map.png" alt="المستر" style="width: 85px; height: 85px; border-radius: 50%; border: 3px solid var(--accent-light); object-fit: cover;" />
+        <div>
+          <h2 style="color: var(--accent-light);">لوحة تحكم المعلم (Dashboard)</h2>
+          <p style="color: #cbd5e1;">متابعة دخول الطلاب لحظة بلحظة، رصد الدرجات، وإدارة بنك أسئلة الصف الثالث الإعدادي</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px"><label><strong>عرض بيانات الصف:</strong></label><select id="dashboard-grade-filter" class="form-control" onchange="renderTeacherDashboard()" style="max-width:320px"><option value="all">كل الصفوف</option><option>الصف الأول الإعدادي</option><option>الصف الثاني الإعدادي</option><option>الصف الثالث الإعدادي</option></select></div><!-- إحصائيات سريعة -->
+      <div class="grid-3" style="margin-bottom: 28px;">
+        <div class="stat-box">
+          <h2 id="stat-total-logins">0</h2>
+          <p>إجمالي مرات دخول الطلاب</p>
+        </div>
+        <div class="stat-box" style="background: linear-gradient(135deg, #b45309, #d97706);">
+          <h2 id="stat-total-exams">0</h2>
+          <p>الامتحانات التي تم تسليمها</p>
+        </div>
+        <div class="stat-box" style="background: linear-gradient(135deg, #15803d, #16a34a);">
+          <h2 id="stat-total-questions">0</h2>
+          <p>الأسئلة المتاحة في البنك</p>
+        </div>
+      </div>
+
+      <!-- إدارة قائمة الطلاب المسموح لهم بالدخول -->
+      <div class="card" style="margin-bottom:28px;border:2px solid var(--accent-light)">
+        <h3 style="color:var(--primary);margin-bottom:10px">🔐 تسجيل الطلاب المسموح لهم بالدخول</h3>
+        <p style="color:var(--muted);margin-bottom:14px">أضف اسم الطالب للصف الصحيح. لن يُسمح بالدخول إلا إذا تطابق الاسم والصف مع البيانات المسجلة هنا.</p>
+        <form onsubmit="addAuthorizedStudent(event)" class="grid-3" style="align-items:end">
+          <div class="form-group"><label>اسم الطالب المعتمد</label><input id="authorized-student-name" class="form-control" required placeholder="الاسم كما سيكتبه الطالب"></div>
+          <div class="form-group"><label>الصف الدراسي</label><select id="authorized-student-grade" class="form-control"><option>الصف الأول الإعدادي</option><option>الصف الثاني الإعدادي</option><option selected>الصف الثالث الإعدادي</option></select></div>
+          <button class="btn btn-success" type="submit">إضافة الطالب للصف ✅</button>
+        </form>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0"><strong>قائمة الطلاب المعتمدين</strong><button class="btn btn-danger" onclick="deleteAllAuthorizedStudents()">حذف كل الطلاب المعتمدين 🗑️</button></div>
+        <div class="table-responsive"><table><thead><tr><th>#</th><th>اسم الطالب</th><th>الصف</th><th>إجراء</th></tr></thead><tbody id="authorized-students-tbody"></tbody></table></div>
+      </div>
+
+      <!-- سجل دخول الطلاب بالاسم ورقم الهاتف والوقت -->
+      <div class="card" style="margin-bottom: 28px;">
+        <h3 style="color: var(--primary); margin-bottom: 8px;">👥 سجل دخول الطلاب للمنصة (الاسم - الهاتف - وقت الدخول)</h3>
+        <button class="btn btn-danger" onclick="deleteAllData('logs')">حذف سجل الدخول بالكامل 🗑️</button>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>اسم الطالب</th>
+                <th>رقم الهاتف</th>
+                <th>الصف الدراسي</th>
+                <th>تاريخ ووقت الدخول</th><th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-logs-tbody">  
+                </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- سجل درجات الطلاب -->
+      <div class="card" style="margin-bottom: 28px;">
+        <h3 style="color: var(--primary); margin-bottom: 8px;">🏆 تقارير درجات ونتائج الطلاب في الامتحانات</h3>
+        <button class="btn btn-danger" onclick="deleteAllData('results')">حذف كل نتائج الامتحانات 🗑️</button>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>اسم الطالب</th>
+                <th>رقم الهاتف</th>
+                <th>الاختبار</th>
+                <th>الدرجة</th>
+                <th>النسبة المئوية</th>
+                <th>التاريخ</th><th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-results-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- إضافة سؤال جديد -->
+      <div class="card" style="margin-bottom: 28px;">
+        <h3 style="color: var(--primary); margin-bottom: 14px;">➕ إضافة سؤال جديد لمنهج الصف الثالث الإعدادي</h3>
+        <form onsubmit="addNewQuestion(event)">
+          <div class="grid-3">
+            <div class="form-group">
+              <label>الصف الدراسي للسؤال</label>
+              <select id="new-q-grade" class="form-control"><option>الصف الأول الإعدادي</option><option>الصف الثاني الإعدادي</option><option selected>الصف الثالث الإعدادي</option></select>
+            </div>
+            <div class="form-group">
+              <label>الفرع الدراسي</label>
+              <select id="new-q-branch" class="form-control">
+                <option value="geography">جغرافيا (الصف الثالث الإعدادي)</option>
+                <option value="history">تاريخ (الصف الثالث الإعدادي)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>نوع السؤال</label>
+              <select id="new-q-type" class="form-control" onchange="toggleOptionsFields()">
+                <option value="mcq">اختيار من متعدد</option>
+                <option value="complete">أكمل العبارات</option>
+                <option value="essay">سؤال مقالي (بم تفسر / ما النتائج)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>نص السؤال</label>
+            <input type="text" id="new-q-text" class="form-control" placeholder="اكتب السؤال هنا..." required />
+          </div>
+
+          <div id="mcq-options-wrapper" class="grid-3" style="margin-bottom: 14px;">
+            <input type="text" id="new-q-opt1" class="form-control" placeholder="الاختيار الأول" />
+            <input type="text" id="new-q-opt2" class="form-control" placeholder="الاختيار الثاني" />
+            <input type="text" id="new-q-opt3" class="form-control" placeholder="الاختيار الثالث" />
+            <input type="text" id="new-q-opt4" class="form-control" placeholder="الاختيار الرابع" />
+          </div>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label>الإجابة الصحيحة النموذجية</label>
+              <input type="text" id="new-q-answer" class="form-control" placeholder="اكتب الإجابة الصحيحة..." required />
+            </div>
+            <div class="form-group">
+              <label>شرح/توضيح الإجابة للطالب (اختياري)</label>
+              <input type="text" id="new-q-explanation" class="form-control" placeholder="توضيح يظهر للطالب بعد الحل..." />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success">حفظ وإضافة السؤال للمنصة ✅</button>
+        </form>
+      </div>
+
+      <!-- إدارة الأسئلة الحالية وحذفها -->
+      <div class="card">
+        <h3 style="color: var(--primary); margin-bottom: 8px;">🗂️ إدارة بنك الأسئلة الحالي (حذف / مراجعة)</h3>
+        <button class="btn btn-danger" onclick="deleteAllData('questions')">حذف كل الأسئلة 🗑️</button>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الصف</th>
+                <th>الفرع</th>
+                <th>السؤال</th>
+                <th>الإجابة الصحيحة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-questions-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+ 
+
+
+  <script src="js/questions_db.js"></script>
+  <script src="js/app.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.error));}</script>
+</body>
+</html>
